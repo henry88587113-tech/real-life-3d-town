@@ -1,10 +1,10 @@
 // 🏙️ 리얼 라이프 3D 마을 — 살아 숨 쉬는 밝고 따뜻한 3D 오픈 타운 (8개 장소 · 광장 분수 · 가로수 · 횡단보도 · 간판)
 // · 모든 것이 코드로 만든 절차적 3D (외부 모델·이미지 파일 0개 → 0원 · 빠른 로딩)
 // · 8개 가게: 편의점 · 카페 · 영화관 · 식당 · 병원 · 마트 · 버스정류장 · 신발가게
-import { THREE, canvasTex, std, makeLabelSprite } from './engine.js?v=20261220-rl2';
+import { THREE, canvasTex, std, makeLabelSprite } from './engine.js?v=20261220-rl3';
 import {
   PLACES, PLACE_MAP, placePos, frontPos, buildingYaw, RING_R, FRONT_R, SPAWN, TOWN_RADIUS,
-} from '../data/town.js?v=20261220-rl2';
+} from '../data/town.js?v=20261220-rl3';
 
 function makeRng(seed = 20261220) {
   let s = seed >>> 0;

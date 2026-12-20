@@ -1,14 +1,14 @@
 // 🏙️ 리얼 라이프 3D 마을 — 앱 라우터 (#/ , #/play, #/play?mode=2d, #/bag, #/admin)
-import { mountHome } from './screens/home.js?v=20261220-rl2';
-import { mountPlay } from './screens/play.js?v=20261220-rl2';
-import { mountBag } from './screens/bag.js?v=20261220-rl2';
-import { mountAdmin } from './screens/admin.js?v=20261220-rl2';
-import { closeModal } from './core/ui.js?v=20261220-rl2';
-import { initPwa } from './core/pwa.js?v=20261220-rl2';
-import { getLang, setLang, LANGS } from './core/i18n.js?v=20261220-rl2';
-import * as store from './core/store.js?v=20261220-rl2';
-import { MISSIONS, auditMissionOrder, pickMission, TOTAL_MISSIONS } from './data/town.js?v=20261220-rl2';
-import { parseCommand } from './data/commands.js?v=20261220-rl2';
+import { mountHome } from './screens/home.js?v=20261220-rl3';
+import { mountPlay } from './screens/play.js?v=20261220-rl3';
+import { mountBag } from './screens/bag.js?v=20261220-rl3';
+import { mountAdmin } from './screens/admin.js?v=20261220-rl3';
+import { closeModal } from './core/ui.js?v=20261220-rl3';
+import { initPwa } from './core/pwa.js?v=20261220-rl3';
+import { getLang, setLang, LANGS } from './core/i18n.js?v=20261220-rl3';
+import * as store from './core/store.js?v=20261220-rl3';
+import { MISSIONS, auditMissionOrder, pickMission, TOTAL_MISSIONS } from './data/town.js?v=20261220-rl3';
+import { parseCommand } from './data/commands.js?v=20261220-rl3';
 
 const root = document.getElementById('app');
 let cleanup = null;

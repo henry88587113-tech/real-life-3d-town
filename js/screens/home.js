@@ -1,8 +1,8 @@
 // 🏙️ 리얼 라이프 3D 마을 — 홈(랜딩): 첫 화면에서 3D 마을로 바로 출발!
-import { t, esc } from '../core/i18n.js?v=20261220-rl2';
-import { header, bindHeader, openHowTo, footer } from './common.js?v=20261220-rl2';
-import { summary, TOTAL_MISSIONS } from '../core/store.js?v=20261220-rl2';
-import { PLACES, ITEMS } from '../data/town.js?v=20261220-rl2';
+import { t, esc } from '../core/i18n.js?v=20261220-rl3';
+import { header, bindHeader, openHowTo, footer } from './common.js?v=20261220-rl3';
+import { summary, TOTAL_MISSIONS } from '../core/store.js?v=20261220-rl3';
+import { PLACES, ITEMS } from '../data/town.js?v=20261220-rl3';
 
 export function mountHome(root, { rerender } = {}) {
   const sm = summary();
@@ -47,7 +47,7 @@ export function mountHome(root, { rerender } = {}) {
             <div class="hero-stat"><b>8</b><span>${esc(t('home.statPlaces'))}</span></div>
             <div class="hero-stat"><b>24</b><span>${esc(t('home.statMissions'))}</span></div>
             <div class="hero-stat"><b>7</b><span>${esc(t('home.statLangs'))}</span></div>
-            <div class="hero-stat"><b>0원</b><span>${esc(t('home.statFree'))}</span></div>
+            <div class="hero-stat"><b>${esc(t('home.statFreeVal'))}</b><span>${esc(t('home.statFree'))}</span></div>
           </div>
           ${sm.doneCount > 0 || sm.bagCount > 0 ? `
           <div class="hero-progress">

@@ -2,7 +2,7 @@
 import {
   loadState, summary, deviceLearnerRow, sampleLearners, missionBreakdown, placeBreakdown,
   MISSIONS, MISSION_MAP, PLACE_MAP, getLearningLang,
-} from './store.js?v=20261220-rl2';
+} from './store.js?v=20261220-rl3';
 
 function fmtDur(ms) {
   const s = Math.max(0, Math.round((ms || 0) / 1000));

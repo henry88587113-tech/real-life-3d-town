@@ -1,11 +1,11 @@
 // 🏙️ 리얼 라이프 3D 마을 — 🎒 내 영수증 도감 (모은 영수증·영화표·버스표·진료확인서 + 한/영 문장 🔊 다시 듣기)
-import { t, esc } from '../core/i18n.js?v=20261220-rl2';
-import { header, bindHeader, footer } from './common.js?v=20261220-rl2';
-import * as sfx from '../core/sfx.js?v=20261220-rl2';
-import { speak, stopSpeak } from '../core/tts.js?v=20261220-rl2';
-import * as store from '../core/store.js?v=20261220-rl2';
-import { PLACES, PLACE_MAP, MISSION_MAP } from '../data/town.js?v=20261220-rl2';
-import { fmtDate as fmtTs } from '../core/ui.js?v=20261220-rl2';
+import { t, esc } from '../core/i18n.js?v=20261220-rl3';
+import { header, bindHeader, footer } from './common.js?v=20261220-rl3';
+import * as sfx from '../core/sfx.js?v=20261220-rl3';
+import { speak, stopSpeak } from '../core/tts.js?v=20261220-rl3';
+import * as store from '../core/store.js?v=20261220-rl3';
+import { PLACES, PLACE_MAP, MISSION_MAP } from '../data/town.js?v=20261220-rl3';
+import { fmtDate as fmtTs } from '../core/ui.js?v=20261220-rl3';
 
 function won(n) { return '₩' + Number(n || 0).toLocaleString('ko-KR'); }
 
