@@ -1,6 +1,6 @@
 // 🏙️ 리얼 라이프 3D 마을 — PWA 앱 설치 (📲 앱 설치 버튼 · beforeinstallprompt · iOS/Android/PC 3단계 안내 모달)
-import { openModal, closeModal } from './ui.js?v=20261220-rl1';
-import { t } from './i18n.js?v=20261220-rl1';
+import { openModal, closeModal } from './ui.js?v=20261220-rl2';
+import { t } from './i18n.js?v=20261220-rl2';
 
 let deferredPrompt = null;
 let installed = false;

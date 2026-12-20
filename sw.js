@@ -1,6 +1,6 @@
 // 🏙️ 리얼 라이프 3D 마을 — 서비스 워커 (network-first: 항상 최신 배포를 먼저 받고, 오프라인이면 캐시!)
 // GitHub Pages 하위 경로(/real-life-3d-town/)에서도 스코프가 정확히 맞도록 모든 경로를 상대 경로로 씁니다.
-const VERSION = 'rl3d-v1-2026-12-20';
+const VERSION = 'rl3d-v2-2026-12-20-tts1';
 const CORE = [
   './',
   './index.html',
@@ -9,6 +9,8 @@ const CORE = [
   './js/core/i18n.js',
   './js/data/i18n-dict.js',
   './js/core/pwa.js',
+  './js/core/tts.js',
+  './js/core/neural-tts.js',
   './js/core/webgl-fallback.js',
   './js/core/error-reporter.js',
   './js/vendor/three.module.min.js',

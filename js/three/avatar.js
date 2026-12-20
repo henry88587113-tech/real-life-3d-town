@@ -1,5 +1,5 @@
 // 🏙️ 리얼 라이프 3D 마을 — 3D 마을 친구 아바타 (모자 · 가방 · 걷기/듣기/인사/주문/계산/먹기/축하)
-import { THREE } from './engine.js?v=20261220-rl1';
+import { THREE } from './engine.js?v=20261220-rl2';
 
 const SKIN = '#f7cfa8';
 const HAIR = '#2b1d16';
