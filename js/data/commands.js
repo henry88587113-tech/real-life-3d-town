@@ -3,7 +3,7 @@
 //     "go to cafe order coffee" → [카페에서 아메리카노 1잔 주문]
 //     "편의점 가서 물 사고 신발가게 가서 운동화 사" → 2개 장소를 순서대로 실행
 //     "왼쪽으로 가" / "go left" / "멈춰" → 방향 이동·정지
-import { PLACES, PLACE_MAP, ITEMS, BUS_ROUTES, SHOE_SIZES, CINEMA_SEATS } from './town.js?v=20261221-ctrl4';
+import { PLACES, PLACE_MAP, ITEMS, BUS_ROUTES, SHOE_SIZES, CINEMA_SEATS } from './town.js?v=20261221-muse1';
 
 export function normOf(s) {
   return String(s || '').toLowerCase().replace(/[\s.,!?~'"“”‘’()\[\]{}·:;\/\\_\-]/g, '');
@@ -96,6 +96,12 @@ const TOKEN_KO = {
   sneakers: '운동화', dressShoes: '구두', boots: '부츠', sandals: '샌들', coffee: '커피', americano: '아메리카노',
   latte: '라떼', cake: '케이크', sandwich: '샌드위치', juice: '주스', ticket: '영화표', popcorn: '팝콘', soda: '콜라',
   bibimbap: '비빔밥', bulgogi: '불고기', apple: '사과', banana: '바나나', strawberry: '딸기', carrot: '당근', cabbage: '배추',
+};
+const TOKEN_EN = {
+  water: 'water', snack: 'snacks', kimbap: 'kimbap', milk: 'milk', ramen: 'ramen', icecream: 'ice cream',
+  sneakers: 'sneakers', dressShoes: 'dress shoes', boots: 'boots', sandals: 'sandals', coffee: 'coffee', americano: 'americano',
+  latte: 'latte', cake: 'cake', sandwich: 'sandwich', juice: 'juice', ticket: 'movie ticket', popcorn: 'popcorn', soda: 'cola',
+  bibimbap: 'bibimbap', bulgogi: 'bulgogi', apple: 'apple', banana: 'banana', strawberry: 'strawberry', carrot: 'carrot', cabbage: 'cabbage',
 };
 const TOKEN_HOME = {
   water: { convenience: 1, restaurant: 1 }, snack: { convenience: 1 }, kimbap: { convenience: 1, restaurant: 1 },
@@ -221,7 +227,8 @@ function resolvePlaceOps(place, info, raw) {
     const tk = unknownTokens[0];
     const sug = suggestionForToken(tk, place.id);
     const nm = TOKEN_KO[tk] || tk;
-    notes.push({ type: 'noSuchItem', token: tk, itemKo: nm, sug });
+    const nmEn = TOKEN_EN[tk] || tk;
+    notes.push({ type: 'noSuchItem', token: tk, itemKo: nm, itemEn: nmEn, sug });
     return { ops: [], notes, blocked: true };
   }
 

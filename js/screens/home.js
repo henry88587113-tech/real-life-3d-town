@@ -1,8 +1,8 @@
 // 🏙️ 리얼 라이프 3D 마을 — 홈(랜딩): 첫 화면에서 3D 마을로 바로 출발!
-import { t, esc } from '../core/i18n.js?v=20261221-ctrl4';
-import { header, bindHeader, openHowTo, footer } from './common.js?v=20261221-ctrl4';
-import { summary, TOTAL_MISSIONS } from '../core/store.js?v=20261221-ctrl4';
-import { PLACES, ITEMS } from '../data/town.js?v=20261221-ctrl4';
+import { t, esc } from '../core/i18n.js?v=20261221-muse1';
+import { header, bindHeader, openHowTo, footer, uiPlace, uiItem } from './common.js?v=20261221-muse1';
+import { summary, TOTAL_MISSIONS } from '../core/store.js?v=20261221-muse1';
+import { PLACES, ITEMS } from '../data/town.js?v=20261221-muse1';
 
 export function mountHome(root, { rerender } = {}) {
   const sm = summary();
@@ -23,9 +23,9 @@ export function mountHome(root, { rerender } = {}) {
     <div class="place-card" style="--c:${p.accent}">
       <div class="pc-emoji">${p.emoji}</div>
       <div class="pc-body">
-        <b>${esc(p.ko.name)} <small>${esc(p.en.name)}</small></b>
-        <p>${esc(p.ko.desc)}</p>
-        <div class="pc-items">${p.items.map((id) => `<span title="${esc(ITEMS[id].ko)}">${ITEMS[id].emoji}</span>`).join('')}</div>
+        <b>${esc(uiPlace(p))}</b>
+        <p>${esc(t(`place.${p.id}.desc`))}</p>
+        <div class="pc-items">${p.items.map((id) => `<span title="${esc(uiItem(ITEMS[id]))}">${ITEMS[id].emoji}</span>`).join('')}</div>
       </div>
     </div>`).join('');
 
@@ -56,7 +56,7 @@ export function mountHome(root, { rerender } = {}) {
           </div>` : ''}
         </div>
         <div class="hero-visual" id="hero-visual">
-          <img class="hero-img" src="./assets/hero-town.jpg" alt="리얼 라이프 3D 마을 미리보기" onerror="this.style.display='none'">
+          <img class="hero-img" src="./assets/hero-town.jpg" alt="${esc(t('home.heroAlt'))}" onerror="this.style.display='none'">
           <div class="hero-scene-fallback" aria-hidden="true">🏪🌳🏙️🌳🎬</div>
           <div class="hero-chips" aria-hidden="true">${chips}</div>
           <div class="hero-tagline">👂 → 🎤 → 🧾</div>
@@ -75,12 +75,12 @@ export function mountHome(root, { rerender } = {}) {
         <div class="mode-card mode-a">
           <h3>${esc(t('home.modeAt'))}</h3>
           <p>${esc(t('home.modeAd'))}</p>
-          <div class="mode-chat"><span class="mc-ai">🤖</span><span class="mc-say">“편의점에서 물 1개, 과자 2개 사고 밖으로 나가서 운동화 사 와!”</span></div>
+          <div class="mode-chat"><span class="mc-ai">🤖</span><span class="mc-say">${esc(t('home.chatA'))}</span></div>
         </div>
         <div class="mode-card mode-b">
           <h3>${esc(t('home.modeBt'))}</h3>
           <p>${esc(t('home.modeBd'))}</p>
-          <div class="mode-chat"><span class="mc-ai">🧒</span><span class="mc-say">“편의점가서물사” → 🚶🏪 → 🧾</span></div>
+          <div class="mode-chat"><span class="mc-ai">🧒</span><span class="mc-say">${esc(t('home.chatB'))}</span></div>
         </div>
       </div>
     </section>
@@ -118,7 +118,6 @@ export function mountHome(root, { rerender } = {}) {
 
     <section class="section quick-row">
       <a class="quick-card" href="#/bag"><b>${esc(t('nav.bag'))}</b><span>${esc(t('bag.sub'))}</span></a>
-      <a class="quick-card" href="#/admin"><b>${esc(t('nav.admin'))}</b><span>${esc(t('admin.sub'))}</span></a>
       <button type="button" class="quick-card qc-btn" id="home-how"><b>${esc(t('nav.guide'))}</b><span>${esc(t('how.title'))}</span></button>
     </section>
     ${footer()}

@@ -1,27 +1,29 @@
 // 🏙️ 리얼 라이프 3D 마을 — 3D 마을 플레이 화면 (양방향 미션 · 모드 A 듣고 실행 / 모드 B 말로 시키기)
 // · 황금 레퍼런스 UX: 모바일 기본 3D 80%+ 오픈 · 맨 위 1줄 📍 지금 할 일 내비 배지 · 좌하단 작은 패드 · 우하단 퀵 칩
 // · 바닥 빛나는 화살표 · 목표 앞 [👆 클릭하세요] 큰 버튼 → 가게 대화/상품 선택 팝업 → 영수증!
-import { createStage, THREE } from '../three/engine.js?v=20261221-ctrl4';
-import { createAvatar } from '../three/avatar.js?v=20261221-ctrl4';
-import { createTown } from '../three/town3d.js?v=20261221-ctrl4';
-import { t, tFor, esc } from '../core/i18n.js?v=20261221-ctrl4';
-import { toast, ICON_X, openModal, closeModal } from '../core/ui.js?v=20261221-ctrl4';
-import * as sfx from '../core/sfx.js?v=20261221-ctrl4';
-import { speak, stopSpeak } from '../core/tts.js?v=20261221-ctrl4';
-import * as store from '../core/store.js?v=20261221-ctrl4';
-import { speechSupported, createRecognizer, SPEECH_LANG } from '../core/voice.js?v=20261221-ctrl4';
-import { reportWebGLError, showWebGLFallback, isWebGLError } from '../core/webgl-fallback.js?v=20261221-ctrl4';
-import { langDropHtml, HUB_URL } from './common.js?v=20261221-ctrl4';
-import { mountInstallButtons, triggerInstall } from '../core/pwa.js?v=20261221-ctrl4';
+import { createStage, THREE } from '../three/engine.js?v=20261221-muse1';
+import { createAvatar } from '../three/avatar.js?v=20261221-muse1';
+import { createTown } from '../three/town3d.js?v=20261221-muse1';
+import { t, tFor, esc, getLang, setLang } from '../core/i18n.js?v=20261221-muse1';
+import { toast, ICON_X, openModal, closeModal } from '../core/ui.js?v=20261221-muse1';
+import * as sfx from '../core/sfx.js?v=20261221-muse1';
+import { speak, stopSpeak } from '../core/tts.js?v=20261221-muse1';
+import * as store from '../core/store.js?v=20261221-muse1';
+import { speechSupported, createRecognizer, SPEECH_LANG } from '../core/voice.js?v=20261221-muse1';
+import { reportWebGLError, showWebGLFallback, isWebGLError } from '../core/webgl-fallback.js?v=20261221-muse1';
+import { langDropHtml, HUB_URL, uiPlace, uiItem } from './common.js?v=20261221-muse1';
+import { mountInstallButtons, triggerInstall } from '../core/pwa.js?v=20261221-muse1';
 import {
   PLACES, PLACE_MAP, ITEMS, SYMPTOMS, BUS_ROUTES, SHOE_SIZES, CINEMA_SEATS, MISSIONS, TOTAL_MISSIONS,
   pickMission, missionSay, missionTitle, stepRequirement, stepItemsList, placePos, frontPos, SPAWN, TOWN_RADIUS,
-} from '../data/town.js?v=20261221-ctrl4';
-import { parseCommand, quickCommands, suggestCommandForStep, opMatchesStep } from '../data/commands.js?v=20261221-ctrl4';
+} from '../data/town.js?v=20261221-muse1';
+import { parseCommand, quickCommands, suggestCommandForStep, opMatchesStep } from '../data/commands.js?v=20261221-muse1';
 
 const PHASE = { GO: 'go', WALK: 'walk', DOOR: 'door', POPUP: 'popup', RECEIPT: 'receipt', DONE: 'done' };
 const MOVE_KEYS = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right' };
 const FOUNTAIN_R = 4.5;
+// UI 언어에 맞는 날짜 표기 (EN UI에서 한국어 오전/오후가 새지 않게)
+function dateLoc() { const l = getLang(); return l === 'ko' ? 'ko-KR' : l === 'ja' ? 'ja-JP' : l === 'zh' ? 'zh-CN' : l === 'vi' ? 'vi-VN' : l === 'id' ? 'id-ID' : l === 'es' ? 'es-ES' : 'en-US'; }
 const MOVIES = [
   { emoji: '🚀', ko: '우주 대모험', en: 'Space Adventure' },
   { emoji: '🐶', ko: '강아지 학교', en: 'Puppy School' },
@@ -154,7 +156,7 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
       <div class="kbd-pad" id="pg-kbdpad" role="group" aria-label="move pad">
         <button type="button" class="kp-btn kp-up" data-kdir="up" aria-label="up">▲</button>
         <button type="button" class="kp-btn kp-left" data-kdir="left" aria-label="left">◀</button>
-        <span class="kp-mid" aria-hidden="true">${esc(t('play.mission')) === 'Mission' ? 'MOVE' : '이동'}</span>
+        <span class="kp-mid" aria-hidden="true">${esc(t('play.movePad'))}</span>
         <button type="button" class="kp-btn kp-right" data-kdir="right" aria-label="right">▶</button>
         <button type="button" class="kp-btn kp-down" data-kdir="down" aria-label="down">▼</button>
       </div>
@@ -247,7 +249,7 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
       b.dataset.place = p.id;
       b.style.left = W2P.left(pos.x) + '%'; b.style.top = W2P.top(pos.z) + '%';
       b.style.setProperty('--c', p.accent);
-      b.innerHTML = `<span class="t2e">${p.emoji}</span><span class="t2n">${esc(p.ko.name)}</span>`;
+      b.innerHTML = `<span class="t2e">${p.emoji}</span><span class="t2n">${esc(uiPlace(p))}</span>`;
       b.addEventListener('click', () => { sfx.sfxTap(); if (S.phase === PHASE.GO || S.phase === PHASE.DOOR || S.phase === PHASE.WALK) walkToPlace2D(p.id); });
       el.board2d.appendChild(b);
       tiles[p.id] = b;
@@ -262,7 +264,8 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
       const px = ((e.clientX - r.left) / r.width) * 100; const py = ((e.clientY - r.top) / r.height) * 100;
       const x = ((px - 50) / 42) * 26; const z = ((py - 51) / 31) * 26;
       const rr = Math.hypot(x, z);
-      if (rr > 24 || rr < 4.8) return;
+      if (rr > 24) return;
+      if (rr < 4.8) { blockedHint(); return; }
       walkTo2D(x, z);
     });
     board = {
@@ -429,7 +432,10 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
       const speed = S.slow ? 3.8 : 4.6;
       const dist = speed * rdt;
       const p = avatar.position;
-      const next = town.collide(p.x, p.z, p.x + dir.x * dist, p.z + dir.z * dist);
+      const wantX = p.x + dir.x * dist; const wantZ = p.z + dir.z * dist;
+      const next = town.collide(p.x, p.z, wantX, wantZ);
+      const moved = Math.hypot(next.x - p.x, next.z - p.z);
+      if (moved < dist * 0.35) { blockedAcc += rdt; if (blockedAcc > 0.22) blockedHint(); } else blockedAcc = 0;
       avatar.position.set(next.x, 0, next.z);
       avatar.faceDir(dir.x, dir.z, dt * 2.2);
       avatar.setWalking(true);
@@ -438,6 +444,13 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
       manualActive = false;
       if (!avatar.isMoving) avatar.setWalking(false);
     }
+  }
+  let blockedAcc = 0; let lastBlockedHintAt = -1e9;
+  function blockedHint() {
+    const now = performance.now();
+    if (now - lastBlockedHintAt < 3200) return;
+    lastBlockedHintAt = now; blockedAcc = 0;
+    setBubble(t('play.fountainBlocked'), 'hint', 2600);
   }
   // 2D 키보드 이동 (한 번 누르면 1.6칸)
   function onKeyDown2D(e) {
@@ -452,7 +465,7 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
     const dx = fx * mz + rx * mx; const dz = fz * mz + rz * mx;
     const step = 1.1;
     let nx = Math.max(-24, Math.min(24, av2d.x + dx * step)); let nz = Math.max(-24, Math.min(24, av2d.z + dz * step));
-    if (Math.hypot(nx, nz) < 4.4) return;
+    if (Math.hypot(nx, nz) < 4.4) { blockedHint(); return; }
     board.setAvatarPos(nx, nz); checkProximity2D();
     e.preventDefault();
   }
@@ -496,7 +509,7 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
     if (S.phase === PHASE.DOOR || S.phase === PHASE.POPUP || S.phase === PHASE.RECEIPT || S.phase === PHASE.DONE) return;
     S.phase = PHASE.DOOR;
     const step = S.mission.steps[S.stepIndex]; const place = PLACE_MAP[step.place];
-    el.nearCtaSub.textContent = t('play.clickHereSub', { place: place[S.lang].name });
+    el.nearCtaSub.textContent = t('play.clickHereSub', { place: uiPlace(place) });
     el.nearCta.hidden = false;
     el.nearCta.classList.remove('pop'); void el.nearCta.offsetWidth; el.nearCta.classList.add('pop');
     if (avatar && !avatar.isMoving) avatar.play('point');
@@ -526,7 +539,7 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
     el.page.classList.toggle('pmode-listen', S.playMode === 'listen');
     el.page.classList.toggle('pmode-command', S.playMode === 'command');
     root.querySelectorAll('.ps-mode').forEach((b) => { const on = b.dataset.pmode === S.playMode; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
-    if (S.playMode === 'command' && el.cmdInput) el.cmdInput.placeholder = tFor(S.lang, 'play.cmdPlaceholder');
+    if (S.playMode === 'command' && el.cmdInput) el.cmdInput.placeholder = t('play.cmdPlaceholder');
   }
   function updateHudCounts() {
     const st = store.loadState();
@@ -535,16 +548,17 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
   }
   function updateNav() {
     el.nav.classList.toggle('is-done', S.phase === PHASE.DONE);
-    if (S.phase === PHASE.DONE) { el.navText.textContent = tFor(S.lang, 'play.navComplete'); el.navMeta.textContent = ''; return; }
+    if (S.phase === PHASE.DONE) { el.navText.textContent = t('play.navComplete'); el.navMeta.textContent = ''; return; }
     if (!S.mission) { el.navText.textContent = ''; el.navMeta.textContent = ''; return; }
     const step = S.mission.steps[S.stepIndex]; const place = PLACE_MAP[step.place];
-    const pName = place[S.lang].name;
-    if (S.phase === PHASE.WALK) el.navText.textContent = tFor(S.lang, 'play.navWalk', { place: pName });
-    else if (S.phase === PHASE.DOOR) el.navText.textContent = tFor(S.lang, 'play.navAtDoor', { place: pName });
-    else if (S.playMode === 'command' && S.phase === PHASE.GO) el.navText.textContent = tFor(S.lang, 'play.navCmd', { title: missionTitle(S.mission, S.lang) });
-    else el.navText.textContent = tFor(S.lang, 'play.navGo', { place: pName });
+    const pName = uiPlace(place);
+    if (S.phase === PHASE.RECEIPT) el.navText.textContent = t('play.navReceipt');
+    else if (S.phase === PHASE.WALK) el.navText.textContent = t('play.navWalk', { place: pName });
+    else if (S.phase === PHASE.DOOR) el.navText.textContent = t('play.navAtDoor', { place: pName });
+    else if (S.playMode === 'command' && S.phase === PHASE.GO) el.navText.textContent = t('play.navCmd', { title: missionTitle(S.mission, S.lang) });
+    else el.navText.textContent = t('play.navGo', { place: pName });
     const total = S.mission.steps.length;
-    el.navMeta.textContent = total > 1 ? tFor(S.lang, 'play.stepN', { i: S.stepIndex + 1, n: total }) : tFor(S.lang, 'play.mission') + ' ' + (S.round || 1);
+    el.navMeta.textContent = total > 1 ? t('play.stepN', { i: S.stepIndex + 1, n: total }) : `${t('play.mission')} ${S.round || 1}`;
   }
   function updateMissionCard() {
     if (!S.mission) { el.missionCard.classList.add('hidden'); return; }
@@ -564,7 +578,7 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
     const targetId = S.mission.steps[S.stepIndex].place;
     const idx = PLACES.findIndex((p) => p.id === targetId);
     const ordered = [PLACES[idx], ...[-1, 1, -2, 2].map((d) => PLACES[(idx + d + PLACES.length) % PLACES.length])].filter(Boolean);
-    el.quick.innerHTML = ordered.map((p) => `<button type="button" class="quick-chip ${p.id === targetId ? 'now' : ''}" data-qplace="${p.id}"><span class="qc-ic">${p.emoji}</span>${esc((p[S.lang] || p.ko).short)}</button>`).join('');
+    el.quick.innerHTML = ordered.map((p) => `<button type="button" class="quick-chip ${p.id === targetId ? 'now' : ''}" data-qplace="${p.id}"><span class="qc-ic">${p.emoji}</span>${esc(uiPlace(p, true))}</button>`).join('');
     el.quick.querySelectorAll('.quick-chip').forEach((b) => b.addEventListener('click', () => {
       try { b.blur(); } catch (_) {}
       const pid = b.dataset.qplace; if (!pid || cleaned) return;
@@ -610,7 +624,7 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
     const stepRows = S.mission.steps.map((st, i) => {
       const p = PLACE_MAP[st.place];
       const cls = i < S.stepIndex ? 'done' : i === S.stepIndex ? 'cur' : 'todo';
-      return `<div class="pp-step ${cls}"><span class="pp-st-n">${i < S.stepIndex ? '✅' : i + 1}</span><span class="pp-st-emoji">${p.emoji}</span><span class="pp-st-txt"><b>${esc(p.ko.name)}</b> <small>${esc(stepRequirement(st, S.lang))}</small></span></div>`;
+      return `<div class="pp-step ${cls}"><span class="pp-st-n">${i < S.stepIndex ? '✅' : i + 1}</span><span class="pp-st-emoji">${p.emoji}</span><span class="pp-st-txt"><b>${esc(uiPlace(p))}</b> <small>${esc(stepRequirement(st, S.lang))}</small></span></div>`;
     }).join('');
     const sug = suggestCommandForStep(step, S.lang);
     el.panel.innerHTML = `
@@ -628,7 +642,6 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
       ${S.playMode === 'command' ? `<div class="pp-cmd-sug"><div class="pp-cmd-label">🎤 ${esc(t('play.modeCommand'))} — ${esc(t('play.cmdSend'))}</div><button type="button" class="pp-cmd-chip" data-pp="fill" data-cmd="${esc(sug)}">“${esc(sug)}”</button></div>` : ''}
       <div class="pp-links">
         <a href="#/bag">${esc(t('nav.bag'))}</a>
-        <a href="#/admin">${esc(t('nav.admin'))}</a>
         <a href="${HUB_URL}">${esc(t('nav.hub'))}</a>
       </div>`;
     el.panel.querySelectorAll('[data-pp]').forEach((b) => b.addEventListener('click', () => {
@@ -873,9 +886,10 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
     if (res && res.notes && res.notes.some((n) => n.type === 'noSuchItem')) {
       const n = res.notes.find((x) => x.type === 'noSuchItem');
       const place = PLACE_MAP[n.placeId];
+      const itemNm = getLang() === 'ko' ? n.itemKo : (n.itemEn || n.itemKo);
       const msg = n.sug
-        ? t('play.noSuchItem', { place: place[S.lang].name, item: n.itemKo, emoji: PLACE_MAP[n.sug.placeId].emoji, sug: PLACE_MAP[n.sug.placeId][S.lang].name })
-        : t('play.noSuchItemPlain', { place: place[S.lang].name, item: n.itemKo });
+        ? t('play.noSuchItem', { place: uiPlace(place), item: itemNm, emoji: PLACE_MAP[n.sug.placeId].emoji, sug: uiPlace(PLACE_MAP[n.sug.placeId]) })
+        : t('play.noSuchItemPlain', { place: uiPlace(place), item: itemNm });
       setBubble(msg, 'hint', 6000);
       speakSafe(msg, S.lang, { tag: 'nosuch' });
       store.recordFail(S.mission ? S.mission.id : null);
@@ -930,7 +944,7 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
 
   function updateNavToPlace(place) {
     el.nav.classList.remove('is-done');
-    el.navText.textContent = tFor(S.lang, 'play.navWalk', { place: place[S.lang].name });
+    el.navText.textContent = t('play.navWalk', { place: uiPlace(place) });
   }
 
   function stopAutoWalk() {
@@ -959,8 +973,8 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
   }
 
   async function runDirAction(dir) {
-    const labels = { left: tFor(S.lang, 'play.dir.left'), right: tFor(S.lang, 'play.dir.right'), forward: tFor(S.lang, 'play.dir.forward'), back: tFor(S.lang, 'play.dir.back') };
-    setBubble(tFor(S.lang, 'play.cmdDir', { dir: labels[dir] || dir }), 'info', 1800);
+    const labels = { left: t('play.dir.left'), right: t('play.dir.right'), forward: t('play.dir.forward'), back: t('play.dir.back') };
+    setBubble(t('play.cmdDir', { dir: labels[dir] || dir }), 'info', 1800);
     sfx.sfxTap();
     const yaw = (town && town.cam) ? town.cam.yaw : 0;
     const fx = -Math.sin(yaw); const fz = -Math.cos(yaw); const rx = Math.cos(yaw); const rz = -Math.sin(yaw);
@@ -1265,6 +1279,7 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
     setTimeout(() => { if (!cleaned) { try { sfx.sfxCoins(); } catch (_) {} } }, 260);
     updateHudCounts();
     updateNav();
+    renderPanel();
     renderReceiptCard(receipt, { missionMatch, isLast, missionJustDone, allDone, mode });
   }
 
@@ -1300,7 +1315,7 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
         <div class="rc-kicker">${esc(receiptKicker(r))} <span class="rc-badge">${esc(badge)}</span></div>
         <div class="rc-shop"><span class="rc-shop-emoji">${place.emoji}</span><b>${esc(r.titleKo)}</b><small>${esc(r.titleEn)}</small></div>
         <div class="rc-paper">
-          <div class="rc-paper-top"><span>#${esc(r.no)}</span><span>${esc(new Date(r.ts).toLocaleString('ko-KR'))}</span></div>
+          <div class="rc-paper-top"><span>#${esc(r.no)}</span><span>${esc(new Date(r.ts).toLocaleString(dateLoc()))}</span></div>
           <div class="rc-lines">${lines}</div>
           ${meta ? `<div class="rc-extra">${meta}</div>` : ''}
           ${r.total ? `<div class="rc-total"><span>${esc(t('rc.total'))}</span><b>${won(r.total)}</b></div>` : ''}
@@ -1417,7 +1432,7 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
     if (S.popup) renderShopPopup();
     if (S.phase === PHASE.RECEIPT && S.mission) { /* 카드 문장은 다시 그리지 않아도 됨 */ }
     if (S.phase === PHASE.GO || S.phase === PHASE.DOOR) { speakSafe(missionListenText(), S.lang, { tag: 'mission-lang' }); if (avatar && !avatar.isMoving) avatar.play('listening' in {} ? 'idle' : 'listen'); }
-    toast(S.lang === 'en' ? '🇺🇸 English learning mode (영고)' : '🇰🇷 한국어 학습 모드 (말문클릭)', 1800);
+    toast(S.lang === 'en' ? t('toast.learnEn') : t('toast.learnKo'), 1800);
   }
   function toggleSlow() {
     S.slow = store.setSlowMode(!S.slow);
@@ -1478,6 +1493,13 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
   root.querySelectorAll('.ps-mode').forEach((b) => b.addEventListener('click', () => { try { b.blur(); } catch (_) {} setPlayMode(b.dataset.pmode); }));
   el.slow.addEventListener('click', toggleSlow);
   el.nav.addEventListener('click', () => { S.panelExpanded = !S.panelExpanded; applyPanelUi(); });
+  // 플레이 화면에서도 🌐 UI 언어를 바꾸면 바로 적용 (화면을 다시 그림)
+  root.querySelector('#lang-select')?.addEventListener('change', (e) => {
+    const code = e.target.value;
+    if (code === getLang()) return;
+    setLang(code);
+    if (rerender) rerender();
+  });
 
   // ---------- 오른쪽 시선 회전 필(◀ 🔄 ▶) — 톡(≈30°) · 꾹(연속) · 🔄 정면 복귀 (20261221-ctrl1) ----------
   const ROT_SPEED = 2.1, ROT_TAP_STEP = 0.52;
@@ -1536,7 +1558,7 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
       if (S.use2d) {
         const yaw = 0; const fx = -Math.sin(yaw); const fz = -Math.cos(yaw); const rx = Math.cos(yaw); const rz = -Math.sin(yaw);
         const nx = Math.max(-24, Math.min(24, av2d.x + (fx * v[1] + rx * v[0]) * 1.3)); const nz = Math.max(-24, Math.min(24, av2d.z + (fz * v[1] + rz * v[0]) * 1.3));
-        if (Math.hypot(nx, nz) >= 4.5) { board.setAvatarPos(nx, nz); checkProximity2D(); }
+        if (Math.hypot(nx, nz) >= 4.5) { board.setAvatarPos(nx, nz); checkProximity2D(); } else blockedHint();
       }
     });
     const end = () => { btn.classList.remove('active'); if (padHold && padHold.dir === dir) releasePad(); };
@@ -1547,8 +1569,7 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
   });
 
   // 설치 버튼
-  try { mountInstallButtons(root); } catch (_) {}
-  const installSlot = root.querySelector('.pt-install');
+  try { mountInstallButtons(root); } catch (_) {}  const installSlot = root.querySelector('.pt-install');
   if (installSlot && !installSlot.querySelector('[data-pwa-install]')) {
     installSlot.innerHTML = `<button type="button" class="pwa-install-btn pt-install-btn" id="pg-install" title="${esc(t('nav.install'))}">📲</button>`;
     installSlot.querySelector('#pg-install')?.addEventListener('click', () => triggerInstall());

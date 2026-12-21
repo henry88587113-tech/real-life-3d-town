@@ -1,11 +1,11 @@
 // 🏙️ 리얼 라이프 3D 마을 — 🎒 내 영수증 도감 (모은 영수증·영화표·버스표·진료확인서 + 한/영 문장 🔊 다시 듣기)
-import { t, esc } from '../core/i18n.js?v=20261221-ctrl4';
-import { header, bindHeader, footer } from './common.js?v=20261221-ctrl4';
-import * as sfx from '../core/sfx.js?v=20261221-ctrl4';
-import { speak, stopSpeak } from '../core/tts.js?v=20261221-ctrl4';
-import * as store from '../core/store.js?v=20261221-ctrl4';
-import { PLACES, PLACE_MAP, MISSION_MAP } from '../data/town.js?v=20261221-ctrl4';
-import { fmtDate as fmtTs } from '../core/ui.js?v=20261221-ctrl4';
+import { t, esc } from '../core/i18n.js?v=20261221-muse1';
+import { header, bindHeader, footer, uiPlace } from './common.js?v=20261221-muse1';
+import * as sfx from '../core/sfx.js?v=20261221-muse1';
+import { speak, stopSpeak } from '../core/tts.js?v=20261221-muse1';
+import * as store from '../core/store.js?v=20261221-muse1';
+import { PLACES, PLACE_MAP, MISSION_MAP } from '../data/town.js?v=20261221-muse1';
+import { fmtDate as fmtTs } from '../core/ui.js?v=20261221-muse1';
 
 function won(n) { return '₩' + Number(n || 0).toLocaleString('ko-KR'); }
 
@@ -19,6 +19,7 @@ function receiptCard(r) {
         <span class="rcl-price">${won((l.price || 0) * l.qty)}</span>
       </div>`).join('');
   const m = r.missionId && MISSION_MAP[r.missionId] ? MISSION_MAP[r.missionId] : null;
+  const learn = store.getLearningLang();
   return `
     <article class="receipt-card" data-rid="${esc(r.id)}" style="--c:${p.accent}">
       <div class="rc-head">
@@ -26,7 +27,7 @@ function receiptCard(r) {
         <div class="rc-title"><b>${esc(r.titleKo || t('nav.bag'))}</b><small>${esc(r.titleEn || '')}</small></div>
         <span class="rc-no">#${esc(r.no || '')}</span>
       </div>
-      <div class="rc-meta">${esc(fmtTs(r.ts))} · ${m ? '🎯 ' + esc(m.ko.title) : '🎤 자유 명령'}</div>
+      <div class="rc-meta">${esc(fmtTs(r.ts))} · ${m ? '🎯 ' + esc(m[learn] ? m[learn].title : m.ko.title) : esc(t('bag.freeCmd'))}</div>
       <div class="rc-lines">${lines}</div>
       ${(r.seat || r.size || r.symptom || r.route) ? `<div class="rc-extra">${[
         r.seat ? '💺 좌석 ' + esc(r.seat) : '', r.size ? '📏 ' + esc(r.size) + ' 사이즈' : '',
@@ -50,14 +51,14 @@ export function mountBag(root, { rerender } = {}) {
     if (!list.length) {
       return `<div class="bag-place locked" data-place="${p.id}" style="--c:${p.accent}">
         <div class="bp-emoji">${p.emoji}</div>
-        <div class="bp-body"><b>???</b><small>${esc(t('bag.lockedTitle'))}</small><span>${esc(p.ko.name)} · ${esc(p.en.name)}</span></div>
+        <div class="bp-body"><b>???</b><small>${esc(t('bag.lockedTitle'))}</small><span>${esc(uiPlace(p))}</span></div>
       </div>`;
     }
     const last = list[0];
     return `<div class="bag-place got" data-place="${p.id}" style="--c:${p.accent}">
       <div class="bp-emoji">${p.emoji}</div>
       <div class="bp-body">
-        <b>${esc(p.ko.name)} <small>${esc(p.en.name)}</small></b>
+        <b>${esc(uiPlace(p))}</b>
         <span class="bp-count">🧾 ${esc(t('bag.countN', { n: list.length }))}</span>
         <div class="bp-sentence">
           <button type="button" class="bp-say" data-say="ko" data-id="${esc(last.id)}">🇰🇷 🔊</button>

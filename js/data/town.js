@@ -218,8 +218,8 @@ export const MISSIONS = [
   },
   {
     id: 'm12', level: 1,
-    ko: { title: '병원에서 열이 난다고 말하고 약 받기', say: '병원에서 열이 난다고 말하고 처방전 받아 와!', hint: '🤒 열이 나요 → 📄 처방전' },
-    en: { title: 'Tell the hospital you have a fever and get medicine', say: 'Tell the hospital you have a fever and get your prescription!', hint: '🤒 fever → 📄 prescription' },
+    ko: { title: '병원에서 열이 난다고 말하고 처방전 받기', say: '병원에서 열이 난다고 말하고 처방전 받아 와!', hint: '🤒 열이 나요 → 📄 처방전' },
+    en: { title: 'Tell the hospital you have a fever and get a prescription', say: 'Tell the hospital you have a fever and get your prescription!', hint: '🤒 fever → 📄 prescription' },
     steps: [{ place: 'hospital', kind: 'hospital', items: [['prescription', 1]], symptom: 'fever' }],
   },
 

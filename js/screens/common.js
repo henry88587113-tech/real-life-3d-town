@@ -1,10 +1,14 @@
 // 🏙️ 리얼 라이프 3D 마을 — 공통 헤더(🌐 7개국어 드롭다운 · 🏠 홈 · 📲 앱 설치) · 사용법 모달 · 푸터
-import { t, getLang, setLang, LANGS, esc } from '../core/i18n.js?v=20261221-ctrl4';
-import { openModal, closeModal, ICON_X } from '../core/ui.js?v=20261221-ctrl4';
-import { mountInstallButtons } from '../core/pwa.js?v=20261221-ctrl4';
+import { t, getLang, setLang, LANGS, esc } from '../core/i18n.js?v=20261221-muse1';
+import { openModal, closeModal, ICON_X } from '../core/ui.js?v=20261221-muse1';
+import { mountInstallButtons } from '../core/pwa.js?v=20261221-muse1';
 
 export const HUB_URL = 'https://henry88587113-tech.github.io/playon-3d/#/';
 export const HUB_HOME = 'https://henry88587113-tech.github.io/playon-3d/#/';
+
+// UI 언어에 맞는 장소 이름/설명 · 상품 이름 (EN 등 비한국어 UI에서는 한국어를 보여 주지 않아요)
+export function uiPlace(p, short = false) { return t(`place.${p.id}.${short ? 'short' : 'name'}`); }
+export function uiItem(it) { return getLang() === 'ko' ? it.ko : it.en; }
 
 export function langDropHtml() {
   const cur = LANGS.find((l) => l.code === getLang()) || LANGS[0];
@@ -22,7 +26,6 @@ export function header(active = 'home') {
   const nav = [
     ['play', '#/play', t('nav.play')],
     ['bag', '#/bag', t('nav.bag')],
-    ['admin', '#/admin', t('nav.admin')],
   ];
   return `
   <header class="topbar notranslate" translate="no">
@@ -75,7 +78,7 @@ export function openHowTo() {
 export function footer() {
   return `<footer class="site-foot notranslate" translate="no">
     <span>${esc(t('home.foot'))}</span>
-    <span>© 2026 REAL LIFE 3D TOWN · <a href="${HUB_HOME}">PLAY ON 3D</a></span>
+    <span>© 2026 REAL LIFE 3D TOWN · <a href="${HUB_HOME}">PLAY ON 3D</a> · <a class="foot-admin" href="#/admin" title="${esc(t('nav.admin'))}" aria-label="${esc(t('nav.admin'))}">🔒</a></span>
   </footer>`;
 }
 
