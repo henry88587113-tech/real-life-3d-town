@@ -1,23 +1,23 @@
 // 🏙️ 리얼 라이프 3D 마을 — 3D 마을 플레이 화면 (양방향 미션 · 모드 A 듣고 실행 / 모드 B 말로 시키기)
 // · 황금 레퍼런스 UX: 모바일 기본 3D 80%+ 오픈 · 맨 위 1줄 📍 지금 할 일 내비 배지 · 좌하단 작은 패드 · 우하단 퀵 칩
 // · 바닥 빛나는 화살표 · 목표 앞 [👆 클릭하세요] 큰 버튼 → 가게 대화/상품 선택 팝업 → 영수증!
-import { createStage, THREE } from '../three/engine.js?v=20261221-ctrl3';
-import { createAvatar } from '../three/avatar.js?v=20261221-ctrl3';
-import { createTown } from '../three/town3d.js?v=20261221-ctrl3';
-import { t, tFor, esc } from '../core/i18n.js?v=20261221-ctrl3';
-import { toast, ICON_X, openModal, closeModal } from '../core/ui.js?v=20261221-ctrl3';
-import * as sfx from '../core/sfx.js?v=20261221-ctrl3';
-import { speak, stopSpeak } from '../core/tts.js?v=20261221-ctrl3';
-import * as store from '../core/store.js?v=20261221-ctrl3';
-import { speechSupported, createRecognizer, SPEECH_LANG } from '../core/voice.js?v=20261221-ctrl3';
-import { reportWebGLError, showWebGLFallback, isWebGLError } from '../core/webgl-fallback.js?v=20261221-ctrl3';
-import { langDropHtml, HUB_URL } from './common.js?v=20261221-ctrl3';
-import { mountInstallButtons, triggerInstall } from '../core/pwa.js?v=20261221-ctrl3';
+import { createStage, THREE } from '../three/engine.js?v=20261221-ctrl4';
+import { createAvatar } from '../three/avatar.js?v=20261221-ctrl4';
+import { createTown } from '../three/town3d.js?v=20261221-ctrl4';
+import { t, tFor, esc } from '../core/i18n.js?v=20261221-ctrl4';
+import { toast, ICON_X, openModal, closeModal } from '../core/ui.js?v=20261221-ctrl4';
+import * as sfx from '../core/sfx.js?v=20261221-ctrl4';
+import { speak, stopSpeak } from '../core/tts.js?v=20261221-ctrl4';
+import * as store from '../core/store.js?v=20261221-ctrl4';
+import { speechSupported, createRecognizer, SPEECH_LANG } from '../core/voice.js?v=20261221-ctrl4';
+import { reportWebGLError, showWebGLFallback, isWebGLError } from '../core/webgl-fallback.js?v=20261221-ctrl4';
+import { langDropHtml, HUB_URL } from './common.js?v=20261221-ctrl4';
+import { mountInstallButtons, triggerInstall } from '../core/pwa.js?v=20261221-ctrl4';
 import {
   PLACES, PLACE_MAP, ITEMS, SYMPTOMS, BUS_ROUTES, SHOE_SIZES, CINEMA_SEATS, MISSIONS, TOTAL_MISSIONS,
   pickMission, missionSay, missionTitle, stepRequirement, stepItemsList, placePos, frontPos, SPAWN, TOWN_RADIUS,
-} from '../data/town.js?v=20261221-ctrl3';
-import { parseCommand, quickCommands, suggestCommandForStep, opMatchesStep } from '../data/commands.js?v=20261221-ctrl3';
+} from '../data/town.js?v=20261221-ctrl4';
+import { parseCommand, quickCommands, suggestCommandForStep, opMatchesStep } from '../data/commands.js?v=20261221-ctrl4';
 
 const PHASE = { GO: 'go', WALK: 'walk', DOOR: 'door', POPUP: 'popup', RECEIPT: 'receipt', DONE: 'done' };
 const MOVE_KEYS = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right' };
@@ -339,7 +339,7 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
     stage.scene.add(avatar.root);
     town.setAvatar(avatar);
     stage.addUpdate((dt, t, realDt) => {
-      if (rotHold) { const nowRot = performance.now(); const rdt = Math.min(0.3, Math.max(0, (nowRot - (rotHold.last || nowRot)) / 1000)); rotHold.last = nowRot; const d = rotHold.dir * ROT_SPEED * rdt; camYawAdd(d); rotHold.applied += Math.abs(d); }
+      if (rotHold) { const nowRot = performance.now(); const rdt = Math.min(0.12, Math.max(0, (nowRot - (rotHold.last || nowRot)) / 1000)); rotHold.last = nowRot; const d = rotHold.dir * ROT_SPEED * rdt; camYawAdd(d); rotHold.applied += Math.abs(d); }
       stepManual(dt, realDt);
       avatar.update(dt, t, realDt);
       checkProximity();
