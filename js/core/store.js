@@ -3,7 +3,7 @@
 // · 새로고침 · 앱을 껐다 켜도 그대로 남습니다. 서버·로그인·결제 0원.
 import {
   MISSIONS, MISSION_MAP, PLACES, PLACE_MAP, ITEMS, TOTAL_MISSIONS, missionStepCount, missionTitle, buildReceipt,
-} from '../data/town.js?v=20261221-ctrl2';
+} from '../data/town.js?v=20261221-ctrl3';
 
 const KEY = 'rl3d_v1';
 const LANG_KEY = 'rl3d_learning_lang_v1';
