@@ -1,11 +1,11 @@
 // 🏙️ 리얼 라이프 3D 마을 — ⚙️ 전용 관리자 · 선생님 (샘플 데이터 배지 + 실제 기록 전환 + 엑셀 .xlsx 내보내기)
-import { t, esc } from '../core/i18n.js?v=20261221-ctrl1';
-import { header, bindHeader, footer } from './common.js?v=20261221-ctrl1';
-import { openModal, closeModal, toast, ICON_X } from '../core/ui.js?v=20261221-ctrl1';
-import * as sfx from '../core/sfx.js?v=20261221-ctrl1';
-import * as store from '../core/store.js?v=20261221-ctrl1';
-import { exportLearningReport } from '../core/excel.js?v=20261221-ctrl1';
-import { PLACE_MAP, MISSION_MAP, TOTAL_MISSIONS } from '../data/town.js?v=20261221-ctrl1';
+import { t, esc } from '../core/i18n.js?v=20261221-ctrl2';
+import { header, bindHeader, footer } from './common.js?v=20261221-ctrl2';
+import { openModal, closeModal, toast, ICON_X } from '../core/ui.js?v=20261221-ctrl2';
+import * as sfx from '../core/sfx.js?v=20261221-ctrl2';
+import * as store from '../core/store.js?v=20261221-ctrl2';
+import { exportLearningReport } from '../core/excel.js?v=20261221-ctrl2';
+import { PLACE_MAP, MISSION_MAP, TOTAL_MISSIONS } from '../data/town.js?v=20261221-ctrl2';
 
 function fmtDur(ms) {
   const s = Math.max(0, Math.round((ms || 0) / 1000));

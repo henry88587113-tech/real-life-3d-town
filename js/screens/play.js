@@ -1,23 +1,23 @@
 // 🏙️ 리얼 라이프 3D 마을 — 3D 마을 플레이 화면 (양방향 미션 · 모드 A 듣고 실행 / 모드 B 말로 시키기)
 // · 황금 레퍼런스 UX: 모바일 기본 3D 80%+ 오픈 · 맨 위 1줄 📍 지금 할 일 내비 배지 · 좌하단 작은 패드 · 우하단 퀵 칩
 // · 바닥 빛나는 화살표 · 목표 앞 [👆 클릭하세요] 큰 버튼 → 가게 대화/상품 선택 팝업 → 영수증!
-import { createStage, THREE } from '../three/engine.js?v=20261221-ctrl1';
-import { createAvatar } from '../three/avatar.js?v=20261221-ctrl1';
-import { createTown } from '../three/town3d.js?v=20261221-ctrl1';
-import { t, tFor, esc } from '../core/i18n.js?v=20261221-ctrl1';
-import { toast, ICON_X, openModal, closeModal } from '../core/ui.js?v=20261221-ctrl1';
-import * as sfx from '../core/sfx.js?v=20261221-ctrl1';
-import { speak, stopSpeak } from '../core/tts.js?v=20261221-ctrl1';
-import * as store from '../core/store.js?v=20261221-ctrl1';
-import { speechSupported, createRecognizer, SPEECH_LANG } from '../core/voice.js?v=20261221-ctrl1';
-import { reportWebGLError, showWebGLFallback, isWebGLError } from '../core/webgl-fallback.js?v=20261221-ctrl1';
-import { langDropHtml, HUB_URL } from './common.js?v=20261221-ctrl1';
-import { mountInstallButtons, triggerInstall } from '../core/pwa.js?v=20261221-ctrl1';
+import { createStage, THREE } from '../three/engine.js?v=20261221-ctrl2';
+import { createAvatar } from '../three/avatar.js?v=20261221-ctrl2';
+import { createTown } from '../three/town3d.js?v=20261221-ctrl2';
+import { t, tFor, esc } from '../core/i18n.js?v=20261221-ctrl2';
+import { toast, ICON_X, openModal, closeModal } from '../core/ui.js?v=20261221-ctrl2';
+import * as sfx from '../core/sfx.js?v=20261221-ctrl2';
+import { speak, stopSpeak } from '../core/tts.js?v=20261221-ctrl2';
+import * as store from '../core/store.js?v=20261221-ctrl2';
+import { speechSupported, createRecognizer, SPEECH_LANG } from '../core/voice.js?v=20261221-ctrl2';
+import { reportWebGLError, showWebGLFallback, isWebGLError } from '../core/webgl-fallback.js?v=20261221-ctrl2';
+import { langDropHtml, HUB_URL } from './common.js?v=20261221-ctrl2';
+import { mountInstallButtons, triggerInstall } from '../core/pwa.js?v=20261221-ctrl2';
 import {
   PLACES, PLACE_MAP, ITEMS, SYMPTOMS, BUS_ROUTES, SHOE_SIZES, CINEMA_SEATS, MISSIONS, TOTAL_MISSIONS,
   pickMission, missionSay, missionTitle, stepRequirement, stepItemsList, placePos, frontPos, SPAWN, TOWN_RADIUS,
-} from '../data/town.js?v=20261221-ctrl1';
-import { parseCommand, quickCommands, suggestCommandForStep, opMatchesStep } from '../data/commands.js?v=20261221-ctrl1';
+} from '../data/town.js?v=20261221-ctrl2';
+import { parseCommand, quickCommands, suggestCommandForStep, opMatchesStep } from '../data/commands.js?v=20261221-ctrl2';
 
 const PHASE = { GO: 'go', WALK: 'walk', DOOR: 'door', POPUP: 'popup', RECEIPT: 'receipt', DONE: 'done' };
 const MOVE_KEYS = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right' };
@@ -120,7 +120,7 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
 
     <div class="play-stage" id="pg-stage">
       <div class="play-canvas-wrap" id="pg-canvas">
-        ${S.use2d ? '' : '<canvas id="town-canvas" aria-label="3D 마을"></canvas>'}
+        ${S.use2d ? '' : '<canvas id="town-canvas" aria-label="${esc(t('play.canvasAria'))}"></canvas>'}
       </div>
       <div class="board2d hidden" id="board2d"></div>
 
@@ -132,8 +132,8 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
 
       <div class="hud-row" id="pg-hudrow">
         <div class="learn-lang" role="group" aria-label="Learning language">
-          <button type="button" class="ll-btn" data-learn="ko">🇰🇷 ${esc(t('play.langKo').replace('🇰🇷 ', ''))} <small>말문클릭</small></button>
-          <button type="button" class="ll-btn" data-learn="en">🇺🇸 English <small>영고</small></button>
+          <button type="button" class="ll-btn" data-learn="ko">🇰🇷 ${esc(t('play.langKo').replace('🇰🇷 ', ''))} <small>${esc(t('play.brandKo'))}</small></button>
+          <button type="button" class="ll-btn" data-learn="en">🇺🇸 English <small>${esc(t('play.brandEn'))}</small></button>
         </div>
         <button type="button" class="hud-pill slow-btn" id="pg-slow" aria-label="slow"></button>
       </div>
@@ -564,7 +564,7 @@ export function mountPlay(root, { query = {}, rerender } = {}) {
     const targetId = S.mission.steps[S.stepIndex].place;
     const idx = PLACES.findIndex((p) => p.id === targetId);
     const ordered = [PLACES[idx], ...[-1, 1, -2, 2].map((d) => PLACES[(idx + d + PLACES.length) % PLACES.length])].filter(Boolean);
-    el.quick.innerHTML = ordered.map((p) => `<button type="button" class="quick-chip ${p.id === targetId ? 'now' : ''}" data-qplace="${p.id}"><span class="qc-ic">${p.emoji}</span>${esc(p.ko.short)}</button>`).join('');
+    el.quick.innerHTML = ordered.map((p) => `<button type="button" class="quick-chip ${p.id === targetId ? 'now' : ''}" data-qplace="${p.id}"><span class="qc-ic">${p.emoji}</span>${esc((p[S.lang] || p.ko).short)}</button>`).join('');
     el.quick.querySelectorAll('.quick-chip').forEach((b) => b.addEventListener('click', () => {
       try { b.blur(); } catch (_) {}
       const pid = b.dataset.qplace; if (!pid || cleaned) return;
