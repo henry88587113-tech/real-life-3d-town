@@ -1,8 +1,8 @@
 // 🏙️ 리얼 라이프 3D 마을 — 홈(랜딩): 첫 화면에서 3D 마을로 바로 출발!
-import { t, esc } from '../core/i18n.js?v=20261220-rl3';
-import { header, bindHeader, openHowTo, footer } from './common.js?v=20261220-rl3';
-import { summary, TOTAL_MISSIONS } from '../core/store.js?v=20261220-rl3';
-import { PLACES, ITEMS } from '../data/town.js?v=20261220-rl3';
+import { t, esc } from '../core/i18n.js?v=20261221-ctrl1';
+import { header, bindHeader, openHowTo, footer } from './common.js?v=20261221-ctrl1';
+import { summary, TOTAL_MISSIONS } from '../core/store.js?v=20261221-ctrl1';
+import { PLACES, ITEMS } from '../data/town.js?v=20261221-ctrl1';
 
 export function mountHome(root, { rerender } = {}) {
   const sm = summary();

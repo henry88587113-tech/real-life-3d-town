@@ -3,7 +3,7 @@
 //     "go to cafe order coffee" → [카페에서 아메리카노 1잔 주문]
 //     "편의점 가서 물 사고 신발가게 가서 운동화 사" → 2개 장소를 순서대로 실행
 //     "왼쪽으로 가" / "go left" / "멈춰" → 방향 이동·정지
-import { PLACES, PLACE_MAP, ITEMS, BUS_ROUTES, SHOE_SIZES, CINEMA_SEATS } from './town.js?v=20261220-rl3';
+import { PLACES, PLACE_MAP, ITEMS, BUS_ROUTES, SHOE_SIZES, CINEMA_SEATS } from './town.js?v=20261221-ctrl1';
 
 export function normOf(s) {
   return String(s || '').toLowerCase().replace(/[\s.,!?~'"“”‘’()\[\]{}·:;\/\\_\-]/g, '');

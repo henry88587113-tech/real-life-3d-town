@@ -1,6 +1,6 @@
 // 🏙️ 리얼 라이프 3D 마을 — 서비스 워커 (network-first: 항상 최신 배포를 먼저 받고, 오프라인이면 캐시!)
 // GitHub Pages 하위 경로(/real-life-3d-town/)에서도 스코프가 정확히 맞도록 모든 경로를 상대 경로로 씁니다.
-const VERSION = 'rl3d-v4-2026-12-21-landscape1';
+const VERSION = 'rl3d-v5-2026-12-21-ctrl1';
 const CORE = [
   './',
   './index.html',
